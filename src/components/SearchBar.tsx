@@ -41,7 +41,11 @@ export function SearchBar({
 }: SearchBarProps) {
   const formRef = useRef<HTMLFormElement | null>(null);
   const shimmerRef = useRef<HTMLSpanElement | null>(null);
+  const dropdownRef = useRef<HTMLUListElement | null>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const [dropdownMaxHeight, setDropdownMaxHeight] = useState<number | null>(
+    null
+  );
 
   useEffect(() => {
     const canHover =
@@ -178,6 +182,41 @@ export function SearchBar({
     setActiveIndex(-1);
   }, [query, showDropdown]);
 
+  useEffect(() => {
+    if (!showDropdown || typeof window === "undefined") {
+      setDropdownMaxHeight(null);
+      return;
+    }
+
+    const isMobile =
+      typeof window.matchMedia === "function" &&
+      !window.matchMedia("(min-width: 640px)").matches;
+    if (!isMobile || !window.visualViewport) {
+      setDropdownMaxHeight(null);
+      return;
+    }
+
+    const vv = window.visualViewport;
+    const updateMaxHeight = () => {
+      const formEl = formRef.current;
+      if (!formEl) return;
+      const rect = formEl.getBoundingClientRect();
+      const available = vv.height - (rect.bottom - vv.offsetTop) - 16;
+      setDropdownMaxHeight(Math.round(Math.max(150, Math.min(340, available))));
+    };
+
+    updateMaxHeight();
+    vv.addEventListener("resize", updateMaxHeight);
+    vv.addEventListener("scroll", updateMaxHeight);
+    window.addEventListener("scroll", updateMaxHeight, { passive: true });
+
+    return () => {
+      vv.removeEventListener("resize", updateMaxHeight);
+      vv.removeEventListener("scroll", updateMaxHeight);
+      window.removeEventListener("scroll", updateMaxHeight);
+    };
+  }, [showDropdown]);
+
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (!showDropdown) return;
 
@@ -202,7 +241,7 @@ export function SearchBar({
     "sda-input font-[family-name:var(--font-display)] uppercase font-semibold tracking-[0.015em] leading-none pr-2";
 
   return (
-    <div className="relative w-full h-[50px] z-20">
+    <div className="sda-bar-slot relative w-full z-20">
       <div className="sda-pin relative w-full h-full">
         <form
           ref={formRef}
@@ -230,12 +269,19 @@ export function SearchBar({
                 onChange={(e) => onQueryChange(e.target.value)}
                 onKeyDown={handleInputKeyDown}
                 onFocus={() => onFocusChange(true)}
-                onBlur={() => onFocusChange(false)}
+                onBlur={(e) => {
+                  if (dropdownRef.current?.contains(e.relatedTarget as Node)) {
+                    return;
+                  }
+                  onFocusChange(false);
+                }}
                 placeholder={DEFAULT_QUERY}
                 aria-label="Search Tanner Callahan"
+                enterKeyHint="search"
+                inputMode="search"
                 autoComplete="off"
                 autoCorrect="off"
-                autoCapitalize="characters"
+                autoCapitalize="none"
                 spellCheck={false}
                 className={`w-full h-full bg-transparent text-white placeholder:text-white/50 caret-white focus:outline-none ${typographyClass}`}
               />
@@ -268,7 +314,7 @@ export function SearchBar({
                   type="button"
                   onClick={onReset}
                   aria-label="Reset search query"
-                  className="flex items-center justify-center w-8 h-8 rounded-full text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                  className="flex items-center justify-center w-11 h-11 sm:w-8 sm:h-8 rounded-full text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
                 >
                   <svg
                     width="16"
@@ -290,7 +336,7 @@ export function SearchBar({
               <button
                 type="submit"
                 aria-label="Search"
-                className="flex items-center justify-center w-9 h-9 rounded-full text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+                className="flex items-center justify-center w-11 h-11 sm:w-9 sm:h-9 rounded-full text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
               >
                 <svg
                   width={22}
@@ -314,10 +360,16 @@ export function SearchBar({
 
         {showDropdown && (
           <ul
+            ref={dropdownRef}
             id="search-autocomplete-listbox"
             role="listbox"
             aria-label="Search suggestions"
-            className="glass-elevated absolute top-[calc(100%+8px)] left-0 w-full max-w-[580px] z-30 rounded-[14px] py-1.5 overflow-hidden"
+            style={
+              dropdownMaxHeight !== null
+                ? { maxHeight: `${dropdownMaxHeight}px` }
+                : undefined
+            }
+            className="glass-elevated absolute top-[calc(100%+8px)] left-0 w-full max-w-[580px] z-30 rounded-[14px] py-1.5 max-h-[min(240px,42svh)] overflow-y-auto overscroll-contain sm:max-h-none sm:overflow-hidden"
           >
             {suggestions.map((suggestion, idx) => {
               const isSelected = idx === activeIndex;
@@ -327,13 +379,16 @@ export function SearchBar({
                 <li
                   key={suggestion.query}
                   role="option"
+                  tabIndex={-1}
                   aria-selected={isSelected}
-                  onMouseDown={(e) => {
-                    e.preventDefault();
-                    onSelectSuggestion(suggestion.query);
+                  onPointerDown={(e) => {
+                    if (e.pointerType !== "touch") {
+                      e.preventDefault();
+                    }
                   }}
+                  onClick={() => onSelectSuggestion(suggestion.query)}
                   onMouseEnter={() => setActiveIndex(idx)}
-                  className={`flex items-center justify-between gap-3 px-4 py-2 text-[13px] cursor-pointer transition-colors ${
+                  className={`flex items-center justify-between gap-3 px-4 min-h-[44px] py-2.5 sm:min-h-0 sm:py-2 text-[13px] cursor-pointer transition-colors ${
                     isSelected
                       ? "bg-[var(--accent-wash)] text-[var(--mark-text)]"
                       : "text-[var(--text-secondary)] hover:bg-[var(--accent-wash)] hover:text-[var(--mark-text)]"

@@ -22,12 +22,27 @@ import { SearchResultsList } from "@/components/SearchResultsList";
 import { SplashBackdrop } from "@/components/SplashBackdrop";
 
 export const SCROLL_RANGE = 520;
+export const MOBILE_SCROLL_RANGE = 280;
 export const PROGRAMMATIC_SCROLL_DURATION_MS = 1050;
 export const PROGRAMMATIC_RETURN_DURATION_MS = 850;
-const INTERACTIVE_THRESHOLD = 310;
-const AUTOCOMPLETE_THRESHOLD = 500;
+export const MOBILE_PROGRAMMATIC_SCROLL_DURATION_MS = 600;
+export const MOBILE_PROGRAMMATIC_RETURN_DURATION_MS = 480;
+const INTERACTIVE_THRESHOLD_RATIO = 0.596;
+const AUTOCOMPLETE_THRESHOLD_RATIO = 0.962;
 const MIN_PROGRAMMATIC_DURATION_MS = 220;
 const MAX_PROGRAMMATIC_DURATION_MS = 1400;
+
+function isDesktopViewport(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(min-width: 640px)").matches
+  );
+}
+
+function getScrollRange(): number {
+  return isDesktopViewport() ? SCROLL_RANGE : MOBILE_SCROLL_RANGE;
+}
 const CANCEL_SCROLL_KEYS = new Set([
   "ArrowUp",
   "ArrowDown",
@@ -103,16 +118,21 @@ export function SearchPortfolio() {
         return;
       }
 
-      const baseMs =
-        clampedTarget > startY
-          ? PROGRAMMATIC_SCROLL_DURATION_MS
-          : PROGRAMMATIC_RETURN_DURATION_MS;
+      const range = getScrollRange();
+      const desktop = isDesktopViewport();
+      const forwardMs = desktop
+        ? PROGRAMMATIC_SCROLL_DURATION_MS
+        : MOBILE_PROGRAMMATIC_SCROLL_DURATION_MS;
+      const returnMs = desktop
+        ? PROGRAMMATIC_RETURN_DURATION_MS
+        : MOBILE_PROGRAMMATIC_RETURN_DURATION_MS;
+      const baseMs = clampedTarget > startY ? forwardMs : returnMs;
       const duration = Math.round(
         Math.min(
           MAX_PROGRAMMATIC_DURATION_MS,
           Math.max(
             MIN_PROGRAMMATIC_DURATION_MS,
-            baseMs * (distance / SCROLL_RANGE)
+            baseMs * (distance / range)
           )
         )
       );
@@ -146,8 +166,9 @@ export function SearchPortfolio() {
 
   const scrollToResults = useCallback(() => {
     inputRef.current?.blur();
-    if (window.scrollY < SCROLL_RANGE) {
-      animateScrollTo(SCROLL_RANGE);
+    const range = getScrollRange();
+    if (window.scrollY < range) {
+      animateScrollTo(range);
     }
   }, [animateScrollTo]);
 
@@ -157,6 +178,27 @@ export function SearchPortfolio() {
       animateScrollTo(0);
     }
   }, [animateScrollTo]);
+
+  const handleFocusChange = useCallback(
+    (focused: boolean) => {
+      setIsFocused(focused);
+      if (focused) {
+        if (!isDesktopViewport()) {
+          setQuery((prev) =>
+            prev.trim().toUpperCase() === DEFAULT_QUERY ? "" : prev
+          );
+          const range = getScrollRange();
+          if (window.scrollY < range) {
+            cancelProgrammaticScroll();
+            window.scrollTo({ top: range, behavior: "instant" });
+          }
+        }
+      } else {
+        setQuery((prev) => (prev.trim() ? prev : DEFAULT_QUERY));
+      }
+    },
+    [cancelProgrammaticScroll]
+  );
 
   useEffect(() => {
     if (easterEgg === "barrel-roll") {
@@ -175,9 +217,10 @@ export function SearchPortfolio() {
     const syncScroll = () => {
       rafId = null;
       const y = window.scrollY;
+      const range = getScrollRange();
 
       if (!supportsNativeSDA && mainRef.current) {
-        const t = Math.max(0, Math.min(1, y / SCROLL_RANGE));
+        const t = Math.max(0, Math.min(1, y / range));
         const s = t * t * t * (t * (t * 6 - 15) + 10);
         const xProgress = s * s;
         const yProgress = 2 * s - s * s;
@@ -195,13 +238,16 @@ export function SearchPortfolio() {
         mainRef.current.style.setProperty("--scroll-parallax-p", parallaxP.toFixed(4));
       }
 
-      const nextInteractive = y >= INTERACTIVE_THRESHOLD;
+      const interactiveThreshold = Math.round(range * INTERACTIVE_THRESHOLD_RATIO);
+      const autocompleteThreshold = Math.round(range * AUTOCOMPLETE_THRESHOLD_RATIO);
+
+      const nextInteractive = y >= interactiveThreshold;
       if (nextInteractive !== interactiveRef.current) {
         interactiveRef.current = nextInteractive;
         setResultsInteractive(nextInteractive);
       }
 
-      const nextAuto = y >= AUTOCOMPLETE_THRESHOLD;
+      const nextAuto = y >= autocompleteThreshold;
       if (nextAuto !== autocompleteRef.current) {
         autocompleteRef.current = nextAuto;
         setAutocompleteReady(nextAuto);
@@ -214,6 +260,12 @@ export function SearchPortfolio() {
       }
     };
 
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") {
+        cancelProgrammaticScroll();
+      }
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const isEditableTarget =
@@ -223,6 +275,8 @@ export function SearchPortfolio() {
         target?.tagName === "SELECT" ||
         target?.isContentEditable;
 
+      const range = getScrollRange();
+
       // Cmd+K / Ctrl+K shortcut (works even while focused)
       if (
         (event.metaKey || event.ctrlKey) &&
@@ -230,8 +284,8 @@ export function SearchPortfolio() {
         event.key.toLowerCase() === "k"
       ) {
         event.preventDefault();
-        if (window.scrollY > SCROLL_RANGE) {
-          animateScrollTo(SCROLL_RANGE);
+        if (window.scrollY > range) {
+          animateScrollTo(range);
         }
         inputRef.current?.focus({ preventScroll: true });
         inputRef.current?.select();
@@ -253,8 +307,8 @@ export function SearchPortfolio() {
         !event.altKey
       ) {
         event.preventDefault();
-        if (window.scrollY > SCROLL_RANGE) {
-          animateScrollTo(SCROLL_RANGE);
+        if (window.scrollY > range) {
+          animateScrollTo(range);
         }
         inputRef.current?.focus({ preventScroll: true });
         inputRef.current?.select();
@@ -270,7 +324,7 @@ export function SearchPortfolio() {
         cancelProgrammaticScroll();
       }
 
-      if (event.key === "Enter" && window.scrollY < SCROLL_RANGE) {
+      if (event.key === "Enter" && window.scrollY < range) {
         event.preventDefault();
         scrollToResults();
       } else if (event.key === "Escape" && window.scrollY > 0) {
@@ -283,8 +337,8 @@ export function SearchPortfolio() {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
     window.addEventListener("wheel", cancelProgrammaticScroll, { passive: true });
-    window.addEventListener("touchstart", cancelProgrammaticScroll, { passive: true });
-    window.addEventListener("pointerdown", cancelProgrammaticScroll, { passive: true });
+    window.addEventListener("touchmove", cancelProgrammaticScroll, { passive: true });
+    window.addEventListener("pointerdown", onPointerDown, { passive: true });
     window.addEventListener("keydown", onKeyDown);
 
     return () => {
@@ -295,8 +349,8 @@ export function SearchPortfolio() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("wheel", cancelProgrammaticScroll);
-      window.removeEventListener("touchstart", cancelProgrammaticScroll);
-      window.removeEventListener("pointerdown", cancelProgrammaticScroll);
+      window.removeEventListener("touchmove", cancelProgrammaticScroll);
+      window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [animateScrollTo, cancelProgrammaticScroll, scrollToResults, scrollToSplash]);
@@ -335,9 +389,11 @@ export function SearchPortfolio() {
   } (${timing} seconds)`;
 
   const showPaa = !isFiltered && activeCategory === "all" && !easterEgg;
+  const hideMobilePanel =
+    isFiltered || activeCategory !== "all" || Boolean(easterEgg);
 
   const stageClass = [
-    "egg-stage relative z-[1] mx-auto max-w-[1120px] min-h-dvh px-4 sm:px-8 pt-[var(--top-offset)]",
+    "egg-stage relative z-[1] mx-auto max-w-[1120px] min-h-lvh pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-8 pt-[var(--top-offset)]",
     easterEgg === "askew" ? "egg-stage-askew" : "",
     isRolling ? "egg-stage-barrel-roll" : "",
   ]
@@ -347,7 +403,7 @@ export function SearchPortfolio() {
   return (
     <main
       ref={mainRef}
-      className="relative min-h-dvh bg-black text-white overflow-x-clip"
+      className="relative min-h-lvh bg-black text-white overflow-x-clip"
     >
       <SplashBackdrop />
 
@@ -356,7 +412,7 @@ export function SearchPortfolio() {
       </div>
 
       {/* Scroll runway for the continuous splash-to-results morph */}
-      <div aria-hidden="true" style={{ height: "var(--scroll-range)" }} />
+      <div aria-hidden="true" className="sda-runway" />
 
       <div
         className={stageClass}
@@ -372,7 +428,7 @@ export function SearchPortfolio() {
           showResultsChrome={autocompleteReady}
           inputRef={inputRef}
           onQueryChange={setQuery}
-          onFocusChange={setIsFocused}
+          onFocusChange={handleFocusChange}
           onSubmit={handleSubmit}
           onSelectSuggestion={handleSelectSuggestion}
           onReset={handleReset}
@@ -380,7 +436,7 @@ export function SearchPortfolio() {
 
         <div
           aria-hidden={!resultsInteractive}
-          className={`mt-7 sm:mt-9 ${
+          className={`mt-4 sm:mt-9 ${
             resultsInteractive ? "" : "pointer-events-none select-none"
           }`}
         >
@@ -392,7 +448,7 @@ export function SearchPortfolio() {
                   type="button"
                   onClick={handleReset}
                   aria-label={`Clear filter ${query.trim()}`}
-                  className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-wash)] border border-[var(--accent-wash-border)] px-2.5 py-0.5 text-[12px] text-[var(--mark-text)] hover:bg-[var(--accent-wash-hover)] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 rounded-full bg-[var(--accent-wash)] border border-[var(--accent-wash-border)] min-h-[36px] px-3 py-1.5 sm:min-h-0 sm:px-2.5 sm:py-0.5 text-[12px] text-[var(--mark-text)] hover:bg-[var(--accent-wash-hover)] transition-colors cursor-pointer"
                 >
                   <span>{query.trim()}</span>
                   <span aria-hidden="true" className="leading-none text-[13px]">
@@ -405,7 +461,7 @@ export function SearchPortfolio() {
             <div
               role="tablist"
               aria-label="Filter results by category"
-              className="mt-3 flex flex-wrap items-center gap-5 sm:gap-6"
+              className="mt-2 sm:mt-3 flex flex-wrap items-center gap-5 sm:gap-6"
             >
               {RESULT_TABS.map((tab) => {
                 const isActive = activeCategory === tab.id;
@@ -416,9 +472,9 @@ export function SearchPortfolio() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveCategory(tab.id)}
-                    className={`relative pb-2 pt-1 text-[13px] tracking-[0.005em] transition-colors cursor-pointer ${
+                    className={`relative min-h-[44px] min-w-[44px] inline-flex items-center justify-center sm:min-h-0 sm:min-w-0 sm:pb-2 sm:pt-1 text-[13px] tracking-[0.005em] transition-colors cursor-pointer ${
                       isActive
-                        ? "text-white font-semibold after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:rounded-full after:bg-[var(--accent-primary)]"
+                        ? "text-white font-semibold after:absolute after:inset-x-0 after:bottom-1.5 sm:after:bottom-0 after:h-[2px] after:rounded-full after:bg-[var(--accent-primary)]"
                         : "text-[var(--text-muted)] font-medium hover:text-[var(--text-emphasis)]"
                     }`}
                   >
@@ -429,11 +485,15 @@ export function SearchPortfolio() {
             </div>
           </div>
 
-          <div className="sda-panel mt-4">
+          <div
+            className={`sda-panel mt-3 sm:mt-4 ${
+              hideMobilePanel ? "hidden min-[901px]:block" : ""
+            }`}
+          >
             <KnowledgePanel />
           </div>
 
-          <div className="sda-results mt-8 pb-20">
+          <div className="sda-results mt-6 sm:mt-8 pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">
             {easterEgg && (
               <EasterEggStage
                 kind={easterEgg}

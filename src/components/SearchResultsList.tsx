@@ -75,7 +75,7 @@ export function SearchResultsList({
               key={term}
               type="button"
               onClick={() => onQuickFilter(term)}
-              className="glass-chip rounded-full px-3.5 py-1.5 text-[13px] text-[var(--accent-primary)] hover:text-[var(--mark-text)] cursor-pointer"
+              className="glass-chip rounded-full min-h-[44px] px-4 py-2 sm:min-h-0 sm:px-3.5 sm:py-1.5 text-[13px] text-[var(--accent-primary)] hover:text-[var(--mark-text)] cursor-pointer"
             >
               {term}
             </button>
@@ -83,7 +83,7 @@ export function SearchResultsList({
           <button
             type="button"
             onClick={onReset}
-            className="glass-pill rounded-full px-3.5 py-1.5 text-[13px] text-white cursor-pointer"
+            className="glass-pill rounded-full min-h-[44px] px-4 py-2 sm:min-h-0 sm:px-3.5 sm:py-1.5 text-[13px] text-white cursor-pointer"
           >
             Reset to TANNER CALLAHAN
           </button>
@@ -93,15 +93,18 @@ export function SearchResultsList({
   }
 
   return (
-    <div className="results-list max-w-[720px] space-y-8">
+    <div className="results-list max-w-[720px] divide-y divide-white/[0.06] sm:divide-y-0 sm:space-y-8">
       {items.map((item) => {
         const selectedSitelink = item.sitelinks?.find(
           (link) => link.id === activeSitelink
         );
 
         return (
-          <article key={item.id} className="sda-view-item group">
-            <div className="flex flex-wrap items-center gap-2 text-[13px] leading-snug text-[var(--text-muted)] tracking-[0.005em]">
+          <article
+            key={item.id}
+            className="sda-view-item group pt-6 first:pt-0 pb-6 last:pb-0 sm:py-0"
+          >
+            <div className="flex items-center gap-2 min-w-0 text-[12px] sm:text-[13px] leading-snug text-[var(--text-muted)] tracking-[0.005em]">
               {item.isCurrent ? (
                 <>
                   <span
@@ -116,10 +119,12 @@ export function SearchResultsList({
                   className="w-[5px] h-[5px] rounded-full bg-[var(--text-muted)] shrink-0"
                 />
               )}
-              <span>{item.breadcrumb}</span>
+              <span className="truncate sm:whitespace-normal">
+                {item.breadcrumb}
+              </span>
             </div>
 
-            <h2 className="mt-1 text-[18px] font-semibold leading-snug text-white group-hover:text-[var(--accent-primary)] transition-colors">
+            <h2 className="mt-1 text-[16.5px] sm:text-[18px] font-semibold leading-[1.32] sm:leading-snug tracking-[-0.01em] sm:tracking-normal text-white [@media(hover:hover)]:group-hover:text-[var(--accent-primary)] transition-colors">
               {highlightMatches(item.title, tokens, isFiltered)}
             </h2>
 
@@ -130,7 +135,7 @@ export function SearchResultsList({
             )}
 
             {item.bullets && item.bullets.length > 0 && (
-              <ul className="mt-1.5 space-y-1">
+              <ul className="mt-2 space-y-2 sm:mt-1.5 sm:space-y-1">
                 {item.bullets.map((bullet) => (
                   <li
                     key={bullet}
@@ -149,7 +154,7 @@ export function SearchResultsList({
             {item.techTags && item.techTags.length > 0 && (
               <div
                 aria-label="Technologies"
-                className="mt-2.5 flex flex-wrap gap-1.5"
+                className="mt-3 flex flex-nowrap overflow-x-auto gap-2 -mx-4 px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:px-0 sm:flex-wrap sm:gap-1.5"
               >
                 {item.techTags.map((tag) => {
                   const tagLower = tag.toLowerCase();
@@ -166,7 +171,7 @@ export function SearchResultsList({
                       onClick={() =>
                         isActiveTag ? onReset() : onQuickFilter(tag)
                       }
-                      className={`rounded-full px-2.5 py-0.5 text-[11.5px] cursor-pointer ${
+                      className={`shrink-0 rounded-full min-h-[36px] px-3 py-1.5 text-[12px] sm:min-h-0 sm:px-2.5 sm:py-0.5 sm:text-[11.5px] cursor-pointer ${
                         isActiveTag
                           ? "border bg-[var(--accent-wash)] border-[var(--accent-wash-border)] text-[var(--mark-text)] transition-colors"
                           : "glass-chip text-[var(--text-muted)] hover:text-[var(--mark-text)]"
@@ -181,7 +186,7 @@ export function SearchResultsList({
 
             {item.sitelinks && item.sitelinks.length > 0 && (
               <div className="mt-3">
-                <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-x-8 gap-y-2">
+                <div className="grid grid-cols-1 min-[901px]:grid-cols-2 gap-x-8 gap-y-1 sm:gap-y-2">
                   {item.sitelinks.map((link) => {
                     const isActive = activeSitelink === link.id;
                     return (
@@ -192,7 +197,7 @@ export function SearchResultsList({
                             setActiveSitelink(isActive ? null : link.id)
                           }
                           aria-expanded={isActive}
-                          className="inline-flex items-start gap-1.5 text-left text-[13.5px] leading-snug text-[var(--accent-primary)] hover:underline cursor-pointer"
+                          className="w-full min-h-[44px] py-2 px-2 -mx-2 rounded-[8px] active:bg-white/[0.05] inline-flex items-center gap-1.5 text-left text-[13.5px] leading-snug text-[var(--accent-primary)] [@media(hover:hover)]:hover:underline cursor-pointer min-[901px]:w-auto min-[901px]:min-h-0 min-[901px]:p-0 min-[901px]:m-0 min-[901px]:items-start"
                         >
                           <span
                             aria-hidden="true"

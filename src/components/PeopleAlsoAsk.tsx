@@ -18,7 +18,7 @@ export function PeopleAlsoAsk({ onQuickFilter }: PeopleAlsoAskProps) {
   return (
     <section
       aria-label="People also ask"
-      className="sda-view-paa max-w-[720px] mt-10"
+      className="sda-view-paa max-w-[720px] mt-8 sm:mt-10"
     >
       <h2 className="text-[13px] font-medium text-[var(--text-muted)] mb-2.5">
         People also ask
@@ -35,7 +35,7 @@ export function PeopleAlsoAsk({ onQuickFilter }: PeopleAlsoAskProps) {
                 aria-expanded={isOpen}
                 aria-controls={panelId}
                 onClick={() => toggle(item.id)}
-                className="w-full flex items-center justify-between gap-4 px-4 py-3 text-left text-[14px] font-medium text-white hover:bg-white/[0.04] transition-colors cursor-pointer"
+                className="w-full flex items-center justify-between gap-4 px-4 min-h-[48px] py-3.5 sm:min-h-0 sm:py-3 text-left text-[13.5px] sm:text-[14px] font-medium text-white hover:bg-white/[0.04] transition-colors cursor-pointer"
               >
                 <span>{item.question}</span>
                 <svg
@@ -68,14 +68,14 @@ export function PeopleAlsoAsk({ onQuickFilter }: PeopleAlsoAskProps) {
                       <ContactText text={item.answer} tabIndex={isOpen ? 0 : -1} />
                     </p>
                     {item.actions && item.actions.length > 0 && (
-                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      <div className="mt-2.5 flex flex-wrap gap-2 sm:gap-1.5">
                         {item.actions.map((action) => (
                           <button
                             key={action.label}
                             type="button"
                             tabIndex={isOpen ? 0 : -1}
                             onClick={() => onQuickFilter(action.query)}
-                            className="glass-chip rounded-full px-2.5 py-0.5 font-mono text-[11.5px] text-[var(--accent-primary)] hover:text-[var(--mark-text)] cursor-pointer"
+                            className="glass-chip rounded-full min-h-[38px] px-3 py-1.5 text-[12px] sm:min-h-0 sm:px-2.5 sm:py-0.5 sm:text-[11.5px] font-mono text-[var(--accent-primary)] hover:text-[var(--mark-text)] cursor-pointer"
                           >
                             {action.label}
                           </button>

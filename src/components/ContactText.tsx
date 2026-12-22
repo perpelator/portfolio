@@ -18,7 +18,7 @@ export function ContactText({ text, tabIndex }: ContactTextProps): ReactNode {
           key={`${part}-${idx}`}
           href="mailto:mrtannercallahan@gmail.com"
           tabIndex={tabIndex}
-          className="text-[#D8DBE0] hover:text-[var(--accent-primary)] hover:underline transition-colors"
+          className="inline-flex items-center min-h-[34px] py-0.5 -my-0.5 underline decoration-white/25 underline-offset-2 sm:inline sm:min-h-0 sm:py-0 sm:my-0 sm:no-underline text-[#D8DBE0] hover:text-[var(--accent-primary)] hover:underline transition-colors"
         >
           {part}
         </a>
@@ -30,7 +30,7 @@ export function ContactText({ text, tabIndex }: ContactTextProps): ReactNode {
           key={`${part}-${idx}`}
           href="tel:+19515248177"
           tabIndex={tabIndex}
-          className="text-[#D8DBE0] hover:text-[var(--accent-primary)] hover:underline transition-colors"
+          className="inline-flex items-center min-h-[34px] py-0.5 -my-0.5 underline decoration-white/25 underline-offset-2 sm:inline sm:min-h-0 sm:py-0 sm:my-0 sm:no-underline text-[#D8DBE0] hover:text-[var(--accent-primary)] hover:underline transition-colors"
         >
           {part}
         </a>

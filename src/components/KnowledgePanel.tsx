@@ -14,15 +14,15 @@ export function KnowledgePanel() {
   };
 
   const pillClass =
-    "glass-pill inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--text-emphasis)] hover:text-white whitespace-nowrap";
+    "glass-pill inline-flex items-center justify-center rounded-full min-h-[42px] px-3.5 py-2 sm:min-h-0 sm:py-1.5 text-[12.5px] font-medium text-[var(--text-emphasis)] hover:text-white whitespace-nowrap";
 
   const primaryCtaClass =
-    "glass-pill-primary inline-flex items-center justify-center rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold whitespace-nowrap";
+    "glass-pill-primary inline-flex items-center justify-center rounded-full min-h-[42px] px-3.5 py-2 sm:min-h-0 sm:py-1.5 text-[12.5px] font-semibold whitespace-nowrap";
 
   return (
     <section
       aria-label="Knowledge panel"
-      className="glass-panel relative rounded-[16px] p-5 sm:p-6"
+      className="glass-panel relative rounded-[16px] p-4 sm:p-6"
     >
       <span aria-hidden="true" className="kp-sweep-frame">
         <span className="kp-sweep-beam" />
@@ -44,31 +44,31 @@ export function KnowledgePanel() {
 
         {/* Center column (with inline mobile header row) */}
         <div className="min-w-0">
-          <div className="flex items-center gap-4 min-[901px]:block">
+          <div className="flex items-center gap-3.5 min-[901px]:block">
             <img
               src={avatarSrc}
               alt=""
               aria-hidden="true"
-              width={88}
-              height={99}
+              width={68}
+              height={78}
               onError={handleAvatarError}
-              className="w-[84px] h-[96px] rounded-[12px] object-cover bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] shrink-0 min-[901px]:hidden"
+              className="w-[68px] h-[78px] rounded-[11px] object-cover bg-white/[0.04] ring-1 ring-inset ring-white/[0.08] shrink-0 min-[901px]:hidden"
             />
             <div className="min-w-0">
-              <h1 className="text-[24px] font-bold leading-tight tracking-[-0.015em] text-white">
+              <h1 className="text-[21px] sm:text-[24px] font-bold leading-tight tracking-[-0.015em] text-white">
                 {PROFILE.name}
               </h1>
-              <p className="mt-1 text-[14px] text-[var(--text-muted)]">
+              <p className="mt-1 text-[13px] sm:text-[14px] leading-[1.38] text-[var(--text-muted)]">
                 {PROFILE.subtitle}
               </p>
             </div>
           </div>
 
-          <p className="mt-3.5 text-[13.5px] sm:text-[14px] leading-[1.58] text-[var(--text-secondary)]">
+          <p className="mt-3 sm:mt-3.5 text-[13px] sm:text-[14px] leading-[1.52] sm:leading-[1.58] text-[var(--text-secondary)]">
             {PROFILE.summary}
           </p>
 
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3.5 sm:mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <a
               href={PROFILE.links.resume}
               target="_blank"
@@ -95,19 +95,34 @@ export function KnowledgePanel() {
             </a>
             <a
               href={`mailto:${PROFILE.links.email}`}
+              aria-label={`Email ${PROFILE.links.email}`}
               className={pillClass}
             >
-              {PROFILE.links.email}
+              <span className="sm:hidden">Email</span>
+              <span className="hidden sm:inline">{PROFILE.links.email}</span>
             </a>
           </div>
         </div>
 
         {/* Right column: quick facts */}
-        <ul className="space-y-3 border-t border-white/[0.08] pt-4 min-[901px]:border-t-0 min-[901px]:pt-0 min-[901px]:pl-2">
+        <ul className="grid grid-cols-2 gap-x-3.5 gap-y-2.5 border-t border-white/[0.08] pt-3.5 min-[901px]:block min-[901px]:space-y-3 min-[901px]:border-t-0 min-[901px]:pt-0 min-[901px]:pl-2">
           {PROFILE.quickFacts.map((fact) => {
             const isCurrent = fact.label === "Current";
+            const mobileOrderClass =
+              fact.label === "Current"
+                ? "max-[900px]:order-1"
+                : fact.label === "Education"
+                ? "max-[900px]:order-2"
+                : fact.label === "Focus"
+                ? "max-[900px]:order-3 max-[900px]:col-span-2"
+                : fact.label === "Contact"
+                ? "max-[900px]:order-4 max-[900px]:col-span-2"
+                : "max-[900px]:col-span-2";
             return (
-              <li key={fact.label} className="flex items-start gap-2.5">
+              <li
+                key={fact.label}
+                className={`flex items-start gap-2.5 ${mobileOrderClass}`}
+              >
                 {isCurrent ? (
                   <span
                     aria-hidden="true"
@@ -116,7 +131,7 @@ export function KnowledgePanel() {
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="mt-[7px] w-[4px] h-[4px] rounded-full bg-[var(--text-muted)] shrink-0"
+                    className="mt-[7px] ml-[1px] w-[4px] h-[4px] rounded-full bg-[var(--text-muted)] shrink-0"
                   />
                 )}
                 <div className="min-w-0">

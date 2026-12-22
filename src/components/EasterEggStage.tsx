@@ -65,7 +65,7 @@ function HorangiCard({ onReset }: { onReset: () => void }) {
   }, []);
 
   return (
-    <div className="mb-8 flex flex-col items-start gap-3">
+    <div className="mb-8 flex flex-col items-center sm:items-start gap-3">
       <div className="horangi-scene">
         <div
           ref={cardRef}
@@ -124,7 +124,9 @@ function HorangiCard({ onReset }: { onReset: () => void }) {
           </div>
 
           <p className="relative z-[2] mt-3 text-[11.5px] leading-[1.45] text-[var(--text-muted)]">
-            Easter egg honoring Gen.G Esports&apos; Discord-based trading card game — hover to tilt the foil.
+            Easter egg honoring Gen.G Esports&apos; Discord-based trading card game
+            <span className="hidden [@media(hover:hover)]:inline"> — hover to tilt the foil.</span>
+            <span className="[@media(hover:hover)]:hidden"> — Mythic foil promo edition.</span>
           </p>
         </div>
       </div>
@@ -132,7 +134,7 @@ function HorangiCard({ onReset }: { onReset: () => void }) {
       <button
         type="button"
         onClick={onReset}
-        className="glass-pill rounded-full px-3 py-1 text-[12px] text-[var(--text-emphasis)] hover:text-white cursor-pointer"
+        className="glass-pill rounded-full min-h-[44px] px-4 py-2 sm:min-h-0 sm:px-3 sm:py-1 text-[12px] text-[var(--text-emphasis)] hover:text-white cursor-pointer"
       >
         Reset search
       </button>
@@ -151,19 +153,19 @@ export function EasterEggStage({
         aria-label="Terminal easter egg"
         className="glass-panel-terminal mb-8 max-w-[720px] rounded-[14px] overflow-hidden"
       >
-        <div className="flex items-center justify-between px-4 py-2 bg-white/[0.03] border-b border-white/[0.08]">
-          <div className="flex items-center gap-1.5" aria-hidden="true">
+        <div className="flex items-center justify-between gap-2 px-4 py-2 bg-white/[0.03] border-b border-white/[0.08]">
+          <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
             <span className="w-2.5 h-2.5 rounded-full bg-white/[0.16]" />
             <span className="w-2.5 h-2.5 rounded-full bg-white/[0.16]" />
             <span className="w-2.5 h-2.5 rounded-full bg-white/[0.16]" />
           </div>
-          <span className="font-mono text-[11.5px] text-[var(--text-muted)]">
+          <span className="font-mono text-[11px] sm:text-[11.5px] text-[var(--text-muted)] truncate min-w-0">
             tanner@tannercallahan.com:~
           </span>
           <button
             type="button"
             onClick={onReset}
-            className="font-mono text-[11px] text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
+            className="shrink-0 min-h-[44px] px-3 -my-2 -mr-2 inline-flex items-center sm:min-h-0 sm:p-0 sm:m-0 font-mono text-[11px] text-[var(--text-muted)] hover:text-white transition-colors cursor-pointer"
           >
             clear
           </button>
@@ -173,20 +175,25 @@ export function EasterEggStage({
             <span className="text-[var(--text-muted)]">$</span>{" "}
             <span className="text-[var(--text-emphasis)] font-semibold">whoami</span>
           </div>
-          <div className="mt-1">
-            <span className="text-[var(--text-muted)]">name:</span> Tanner Callahan
+          <div className="mt-1 grid grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:block">
+            <span className="text-[var(--text-muted)]">name:</span>{" "}
+            <span>Tanner Callahan</span>
           </div>
-          <div>
-            <span className="text-[var(--text-muted)]">role:</span> Associate Software Engineer @ Best Buy
+          <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:block">
+            <span className="text-[var(--text-muted)]">role:</span>{" "}
+            <span>Associate Software Engineer @ Best Buy</span>
           </div>
-          <div>
-            <span className="text-[var(--text-muted)]">location:</span> Minneapolis, MN
+          <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:block">
+            <span className="text-[var(--text-muted)]">location:</span>{" "}
+            <span>Minneapolis, MN</span>
           </div>
-          <div>
-            <span className="text-[var(--text-muted)]">stack:</span> Java, Python, C++, Kafka, Cassandra, BigTable, BigQuery, RabbitMQ, Cloud Schedulers, Docker
+          <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:block">
+            <span className="text-[var(--text-muted)]">stack:</span>{" "}
+            <span>Java, Python, C++, Kafka, Cassandra, BigTable, BigQuery, RabbitMQ, Cloud Schedulers, Docker</span>
           </div>
-          <div>
-            <span className="text-[var(--text-muted)]">degrees:</span> M.S. CS (Nov. 2026) &bull; B.S. CS (Jun. 2026) @ WGU
+          <div className="grid grid-cols-[68px_minmax(0,1fr)] gap-x-2 sm:block">
+            <span className="text-[var(--text-muted)]">degrees:</span>{" "}
+            <span>M.S. CS (Nov. 2026) &bull; B.S. CS (Jun. 2026) @ WGU</span>
           </div>
           <div className="mt-2 text-[var(--text-muted)]">
             # try: horangi | askew | do a barrel roll
@@ -208,14 +215,14 @@ export function EasterEggStage({
           <button
             type="button"
             onClick={onReplayRoll}
-            className="rounded-full bg-[var(--accent-wash)] border border-[var(--accent-wash-border)] px-3 py-1 text-[12px] text-[var(--mark-text)] hover:bg-[var(--accent-wash-hover)] transition-colors cursor-pointer"
+            className="rounded-full bg-[var(--accent-wash)] border border-[var(--accent-wash-border)] min-h-[44px] px-4 py-2 sm:min-h-0 sm:px-3 sm:py-1 text-[12px] text-[var(--mark-text)] hover:bg-[var(--accent-wash-hover)] transition-colors cursor-pointer"
           >
             Roll again
           </button>
           <button
             type="button"
             onClick={onReset}
-            className="glass-pill rounded-full px-3 py-1 text-[12px] text-[var(--text-emphasis)] hover:text-white cursor-pointer"
+            className="glass-pill rounded-full min-h-[44px] px-4 py-2 sm:min-h-0 sm:px-3 sm:py-1 text-[12px] text-[var(--text-emphasis)] hover:text-white cursor-pointer"
           >
             Reset
           </button>
@@ -230,7 +237,7 @@ export function EasterEggStage({
       <button
         type="button"
         onClick={onReset}
-        className="glass-pill rounded-full px-3 py-1 text-[12px] text-[var(--text-emphasis)] hover:text-white cursor-pointer"
+        className="glass-pill rounded-full min-h-[44px] px-4 py-2 sm:min-h-0 sm:px-3 sm:py-1 text-[12px] text-[var(--text-emphasis)] hover:text-white cursor-pointer"
       >
         Straighten
       </button>
