@@ -1,0 +1,75 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 5252 >>
+stream
+BT /F2 18 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 750 Tm (Tanner Callahan) Tj ET
+BT /F1 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 734 Tm (mrtannercallahan@gmail.com  |  \(951\) 524-8177  |  Minneapolis, MN) Tj ET
+0.6 w 0.25 0.25 0.28 RG 50 722 m 562 722 l S
+BT /F2 10.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 704 Tm (WORK EXPERIENCE) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 688 Tm (Best Buy  -  Associate Software Engineer  \(Sept. 2026 - Present\)  |  Minneapolis, MN) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 675 Tm (- Building large-scale backend search infrastructure powering product discovery and recommendations for millions of customers.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 663 Tm (o Owning applications, algorithms, and dashboards using high-volume purchase & behavioral data to improve search relevance.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 651 Tm (o Designing distributed, event-driven systems to process and integrate large-scale data across search services.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 639 Tm (o Tech: Java, Python, SQL, Apache Kafka, Docker, Amazon S3, Apache Cassandra, BigTable, RabbitMQ, BigQuery, Cloud Schedulers.) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 619 Tm (Best Buy  -  Software Engineering Intern  \(Jun. 2026 - Aug. 2026\)  |  Minneapolis, MN) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 606 Tm (- Engineered and scaled core search infrastructure using distributed, event-driven systems driving engagement and revenue growth.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 594 Tm (o Engineered a new version of the best-selling rank algorithm integrating high-volume purchase transactions.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 582 Tm (o Tech: SQL, Java, Apache Kafka, Docker, Amazon S3, Apache Cassandra, BigTable, RabbitMQ, BigQuery, Cloud Schedulers.) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 562 Tm (Razer  -  Backend Software Engineer \(Freelance\)  \(Mar. 2022 - Aug. 2025\)  |  Remote, Online) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 549 Tm (- Developed custom AI-powered moderation, support, and utility tools for Razer's official Discord community.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 537 Tm (o Built scalable AI utilities and moderation layers detecting malicious activity; integrated real-time chat & ticketing APIs.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 525 Tm (o Tech: Python, Supabase, MongoDB, Pinecone, LangChain, Docker, OpenAI API, Discord API.) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 505 Tm (Gen.G Esports  -  Backend Software Engineer \(Contract\)  \(Dec. 2024 - Jul. 2025\)  |  Remote, Online) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 492 Tm (- Architected backend infrastructure and modular services for HorangiTCG, a Discord-based trading card game.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 480 Tm (o Event automation, user tracking, dynamic graphic generation, and ongoing post-launch updates.) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 66 468 Tm (o Tech: Python, Supabase, Docker, Discord API.) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 448 Tm (City of Beaumont, CA  -  Information Technology Intern  \(Aug. 2024 - Nov. 2024\)  |  Beaumont, CA) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 435 Tm (- Rotated across municipal IT: system updates, network management, GIS, and cybersecurity operations.) Tj ET
+0.6 w 0.25 0.25 0.28 RG 50 419 m 562 419 l S
+BT /F2 10.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 401 Tm (CERTIFICATIONS) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 386 Tm (- ITIL 4 Foundation \(PeopleCert, 2026\)) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 373 Tm (- Linux Essentials \(Linux Professional Institute, 2026\)) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 360 Tm (- GitHub Foundations \(GitHub, 2024\)) Tj ET
+0.6 w 0.25 0.25 0.28 RG 50 344 m 562 344 l S
+BT /F2 10.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 326 Tm (EDUCATION) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 310 Tm (Western Governors University  -  M.S. Computer Science, Computing Systems  \(Nov. 2026\)) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 297 Tm (- Network Architecture & Cloud Computing; Software Architecture & Design; Computer Architecture & Systems; Governance, Risk, & Compliance.) Tj ET
+BT /F2 9.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 277 Tm (Western Governors University  -  B.S. Computer Science  \(Jun. 2026\)) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 58 264 Tm (- Intro to AI; AI & ML Foundations \(Master's Level\); AI Optimization; Java Frameworks; Advanced Java; Systems Thinking; DSA II; Software Design.) Tj ET
+0.6 w 0.25 0.25 0.28 RG 50 248 m 562 248 l S
+BT /F2 10.5 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 230 Tm (SKILLS) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 215 Tm (Fluent in: Python; SQL; Java; C++; Docker; RESTful APIs; Backend Architecture; PostgreSQL; NoSQL; Vector DB; LLMs) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 202 Tm (Tools: VS Code; Docker; Jira; IntelliJ; JSONLint; Postman; Grafana; Supabase; MongoDB; Pinecone; Kibana; Splunk; Copilot) Tj ET
+BT /F1 8.8 Tf 0.08 0.08 0.1 rg 1 0 0 1 50 189 Tm (Soft Skills: Creative Problem Solving; Attention to Detail; Critical Thinking; Flexibility; Leadership; Organization; Proactive) Tj ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+5705
+%%EOF

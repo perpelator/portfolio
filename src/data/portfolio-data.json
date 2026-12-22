@@ -1,0 +1,295 @@
+{
+  "profile": {
+    "name": "Tanner Callahan",
+    "subtitle": "Backend Software Engineer • Minneapolis, MN",
+    "summary": "Tanner Callahan is a backend software engineer specializing in large-scale distributed search infrastructure, event-driven systems, and AI utility architecture. Currently an Associate Software Engineer at Best Buy building high-volume product discovery and recommendation pipelines, with prior engineering experience at Razer and Gen.G Esports.",
+    "links": {
+      "linkedin": "https://www.linkedin.com/in/tanner-callahan/",
+      "github": "https://github.com/perpelator",
+      "resume": "/resume",
+      "email": "mrtannercallahan@gmail.com"
+    },
+    "quickFacts": [
+      {
+        "label": "Current",
+        "value": "Associate Software Engineer @ Best Buy"
+      },
+      {
+        "label": "Focus",
+        "value": "Distributed Search, Event-Driven Systems, Kafka, BigTable, Python, Java, C++, LLMs & Vector DBs"
+      },
+      {
+        "label": "Education",
+        "value": "Western Governors University — M.S. CS, B.S. CS"
+      },
+      {
+        "label": "Contact",
+        "value": "(951) 524-8177 • mrtannercallahan@gmail.com"
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": "best-buy",
+      "breadcrumb": "tannercallahan.com › experience › best-buy",
+      "categories": ["experience"],
+      "isCurrent": true,
+      "title": "Best Buy — Associate Software Engineer (Sept. 2026 – Present)",
+      "summary": "Building large-scale backend search infrastructure that powers product discovery and recommendations for millions of customers.",
+      "bullets": [
+        "Owning and enhancing applications, algorithms, and dashboards that leverage high-volume purchase and behavioral data to improve search relevance and customer engagement.",
+        "Designing and implementing distributed, event-driven systems to process and integrate large-scale data across search services."
+      ],
+      "techTags": [
+        "Java",
+        "Python",
+        "SQL",
+        "Apache Kafka",
+        "Docker",
+        "Amazon S3",
+        "Apache Cassandra",
+        "BigTable",
+        "RabbitMQ",
+        "BigQuery",
+        "Cloud Schedulers"
+      ],
+      "sitelinks": [
+        {
+          "id": "event-pipelines",
+          "label": "Distributed Data & Event Pipelines",
+          "detail": "Event-driven pipelines built with Apache Kafka, RabbitMQ, Amazon S3, Apache Cassandra, BigTable, BigQuery, and Cloud Schedulers."
+        },
+        {
+          "id": "search-relevance",
+          "label": "Search Relevance Algorithms",
+          "detail": "Iterative ranking and relevance signal tuning backed by high-volume purchase and behavioral experimentation."
+        },
+        {
+          "id": "behavioral-dashboards",
+          "label": "Observability & Behavioral Dashboards",
+          "detail": "Operational applications and dashboards (Grafana, Kibana, Splunk) monitoring search health, traffic behavior, and customer engagement."
+        },
+        {
+          "id": "search-infrastructure",
+          "label": "Core Search Services",
+          "detail": "Low-latency backend services handling catalog indexing, query serving, and product recommendation delivery at national retail scale."
+        }
+      ],
+      "keywords": [
+        "best buy",
+        "bestbuy",
+        "bby",
+        "associate",
+        "search",
+        "relevance",
+        "distributed",
+        "kafka",
+        "rabbitmq",
+        "cassandra",
+        "bigtable",
+        "bigquery",
+        "cloud schedulers",
+        "s3",
+        "java",
+        "python",
+        "sql",
+        "docker",
+        "intern",
+        "rank",
+        "recommendations",
+        "pipeline",
+        "pipelines",
+        "dashboards",
+        "behavioral",
+        "grafana",
+        "kibana",
+        "splunk",
+        "postgresql",
+        "nosql",
+        "rest",
+        "restful",
+        "c++"
+      ]
+    },
+    {
+      "id": "best-buy-intern",
+      "breadcrumb": "tannercallahan.com › experience › best-buy-intern",
+      "categories": ["experience"],
+      "title": "Best Buy — Software Engineering Intern (Jun. 2026 – Aug. 2026)",
+      "summary": "Engineered and scaled core search infrastructure for Best Buy using distributed, event-driven systems, driving measurable user engagement and revenue growth for the nation's largest consumer electronics retailer.",
+      "bullets": [
+        "Engineered a new version of the best-selling rank algorithm that integrates high-volume purchase transactions, improving recommendation relevance and driving a strong lift in user engagement."
+      ],
+      "techTags": [
+        "SQL",
+        "Java",
+        "Apache Kafka",
+        "Docker",
+        "Amazon S3",
+        "Apache Cassandra",
+        "BigTable",
+        "RabbitMQ",
+        "BigQuery",
+        "Cloud Schedulers"
+      ],
+      "keywords": [
+        "best buy",
+        "bestbuy",
+        "bby",
+        "intern",
+        "internship",
+        "swe",
+        "software engineering intern",
+        "rank",
+        "best-selling",
+        "algorithm",
+        "kafka",
+        "bigtable",
+        "cassandra",
+        "bigquery",
+        "rabbitmq",
+        "cloud schedulers",
+        "java",
+        "sql",
+        "docker",
+        "s3",
+        "search",
+        "distributed"
+      ]
+    },
+    {
+      "id": "razer",
+      "breadcrumb": "tannercallahan.com › experience › razer",
+      "categories": ["experience"],
+      "title": "Razer — Backend Software Engineer (Freelance) (Mar. 2022 – Aug. 2025)",
+      "summary": "Developed custom AI-powered moderation, support, and utility tools for Razer's Discord, enabling streamlined management and safe growth into one of the largest brand-led communities in the gaming industry.",
+      "bullets": [
+        "Built scalable AI utilities and moderation layers that detect and mitigate malicious activity while fostering a welcoming environment.",
+        "Integrated with multiple APIs and databases to support real-time chat functions, ticketing systems, and community support workflows."
+      ],
+      "techTags": [
+        "Python",
+        "Supabase",
+        "MongoDB",
+        "Pinecone",
+        "LangChain",
+        "Docker",
+        "OpenAI API",
+        "Discord API"
+      ],
+      "keywords": [
+        "razer",
+        "freelance",
+        "discord",
+        "ai",
+        "moderation",
+        "support",
+        "python",
+        "supabase",
+        "mongodb",
+        "pinecone",
+        "langchain",
+        "openai",
+        "docker",
+        "ticketing",
+        "llm",
+        "llms",
+        "rag",
+        "vector",
+        "vector db",
+        "nosql",
+        "postman"
+      ]
+    },
+    {
+      "id": "gen-g-esports",
+      "breadcrumb": "tannercallahan.com › experience › gen-g-esports",
+      "categories": ["experience"],
+      "title": "Gen.G Esports — Backend Software Engineer (Contract) (Dec. 2024 – Jul. 2025)",
+      "summary": "Architected backend infrastructure and systems for HorangiTCG, a Discord-based trading card game supporting community engagement.",
+      "bullets": [
+        "Designed modular services powering event automation, user tracking, and dynamic graphic generation.",
+        "Worked across multiple project phases, adapting to changing requirements and supporting ongoing post-launch updates."
+      ],
+      "techTags": ["Python", "Supabase", "Docker", "Discord API"],
+      "keywords": [
+        "gen.g",
+        "geng",
+        "gen g",
+        "esports",
+        "horangitcg",
+        "horangi",
+        "tcg",
+        "gaming",
+        "contract",
+        "python",
+        "supabase",
+        "docker",
+        "discord",
+        "automation"
+      ]
+    },
+    {
+      "id": "western-governors-university",
+      "breadcrumb": "tannercallahan.com › education › western-governors-university",
+      "categories": ["education"],
+      "title": "Western Governors University — M.S. & B.S. Computer Science (2024 – Nov. 2026)",
+      "bullets": [
+        "M.S. Computer Science, Computing Systems (Nov. 2026) — Network Architecture and Cloud Computing, Software Architecture and Design, Computer Architecture and Systems, Governance, Risk, and Compliance.",
+        "B.S. Computer Science (Jun. 2026) — Introduction to AI, AI and ML Foundations (Master's Level), AI Optimization, Java Frameworks, Advanced Java, Systems Thinking, DSA II, Software Design, Applied Algorithms.",
+        "Certifications: ITIL 4 Foundation (PeopleCert, 2026), Linux Essentials (Linux Professional Institute, 2026), GitHub Foundations (GitHub, 2024)."
+      ],
+      "keywords": [
+        "education",
+        "school",
+        "degree",
+        "wgu",
+        "western governors",
+        "masters",
+        "bachelors",
+        "computer science",
+        "cs",
+        "certifications",
+        "itil",
+        "linux",
+        "github",
+        "java",
+        "java frameworks",
+        "algorithms",
+        "dsa",
+        "cloud",
+        "ai",
+        "ml",
+        "governance",
+        "compliance",
+        "systems thinking",
+        "software design",
+        "c++"
+      ]
+    },
+    {
+      "id": "city-of-beaumont",
+      "breadcrumb": "tannercallahan.com › experience › city-of-beaumont",
+      "categories": ["experience"],
+      "title": "City of Beaumont, CA — Information Technology Intern (Aug. 2024 – Nov. 2024)",
+      "summary": "Rotated across municipal IT teams to support the city's technology infrastructure and daily operational processes.",
+      "bullets": [
+        "Gained hands-on exposure to system updates, network management, Geographic Information Systems (GIS), and cybersecurity practices keeping city services running smoothly.",
+        "Built a comprehensive understanding of government IT operations through mentorship with experienced professionals."
+      ],
+      "keywords": [
+        "beaumont",
+        "city of beaumont",
+        "it",
+        "intern",
+        "internship",
+        "municipal",
+        "network",
+        "gis",
+        "cybersecurity",
+        "security",
+        "california"
+      ]
+    }
+  ]
+}
