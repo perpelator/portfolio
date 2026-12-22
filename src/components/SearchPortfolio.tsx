@@ -3,6 +3,7 @@
 import {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -27,7 +28,7 @@ export const PROGRAMMATIC_SCROLL_DURATION_MS = 1050;
 export const PROGRAMMATIC_RETURN_DURATION_MS = 850;
 export const MOBILE_PROGRAMMATIC_SCROLL_DURATION_MS = 600;
 export const MOBILE_PROGRAMMATIC_RETURN_DURATION_MS = 480;
-const INTERACTIVE_THRESHOLD_RATIO = 0.596;
+const INTERACTIVE_THRESHOLD_RATIO = 0.673;
 const AUTOCOMPLETE_THRESHOLD_RATIO = 0.962;
 const MIN_PROGRAMMATIC_DURATION_MS = 220;
 const MAX_PROGRAMMATIC_DURATION_MS = 1400;
@@ -63,10 +64,17 @@ export function SearchPortfolio() {
 
   const mainRef = useRef<HTMLElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const tabRefs = useRef<Partial<Record<ResultCategory, HTMLButtonElement | null>>>({});
+  const indicatorInitializedRef = useRef(false);
   const isFocusedRef = useRef(isFocused);
   const interactiveRef = useRef(resultsInteractive);
   const autocompleteRef = useRef(autocompleteReady);
   const animRafRef = useRef<number | null>(null);
+  const [indicator, setIndicator] = useState<{
+    left: number;
+    width: number;
+    animated: boolean;
+  } | null>(null);
 
   isFocusedRef.current = isFocused;
   interactiveRef.current = resultsInteractive;
@@ -261,9 +269,10 @@ export function SearchPortfolio() {
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      if (event.pointerType !== "touch") {
-        cancelProgrammaticScroll();
-      }
+      if (event.pointerType === "touch") return;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest('[role="tablist"]')) return;
+      cancelProgrammaticScroll();
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -354,6 +363,45 @@ export function SearchPortfolio() {
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [animateScrollTo, cancelProgrammaticScroll, scrollToResults, scrollToSplash]);
+
+  const handleCategoryChange = useCallback(
+    (nextCategory: ResultCategory) => {
+      setActiveCategory(nextCategory);
+      const range = getScrollRange();
+      if (window.scrollY < range) {
+        animateScrollTo(range);
+      }
+    },
+    [animateScrollTo]
+  );
+
+  useLayoutEffect(() => {
+    const measure = (animated: boolean) => {
+      const el = tabRefs.current[activeCategory];
+      if (!el) return;
+      setIndicator({
+        left: el.offsetLeft,
+        width: el.offsetWidth,
+        animated,
+      });
+    };
+
+    const shouldAnimate = indicatorInitializedRef.current;
+    indicatorInitializedRef.current = true;
+    measure(shouldAnimate);
+
+    const onResize = () => measure(false);
+    window.addEventListener("resize", onResize, { passive: true });
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (active) measure(false);
+    });
+
+    return () => {
+      active = false;
+      window.removeEventListener("resize", onResize);
+    };
+  }, [activeCategory]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -461,36 +509,72 @@ export function SearchPortfolio() {
             <div
               role="tablist"
               aria-label="Filter results by category"
-              className="mt-2 sm:mt-3 flex flex-wrap items-center gap-5 sm:gap-6"
+              className="relative mt-2 sm:mt-3 flex flex-nowrap items-center gap-6"
             >
               {RESULT_TABS.map((tab) => {
                 const isActive = activeCategory === tab.id;
                 return (
                   <button
                     key={tab.id}
+                    ref={(el) => {
+                      tabRefs.current[tab.id] = el;
+                    }}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
-                    onClick={() => setActiveCategory(tab.id)}
-                    className={`relative min-h-[44px] min-w-[44px] inline-flex items-center justify-center sm:min-h-0 sm:min-w-0 sm:pb-2 sm:pt-1 text-[13px] tracking-[0.005em] transition-colors cursor-pointer ${
+                    onClick={() => handleCategoryChange(tab.id)}
+                    className={`relative min-h-[44px] inline-flex items-center sm:min-h-0 sm:pb-2 sm:pt-1 text-[13px] tracking-[0.005em] transition-colors cursor-pointer before:content-[''] before:absolute before:-inset-x-2 before:inset-y-0 sm:before:hidden ${
                       isActive
-                        ? "text-white font-semibold after:absolute after:inset-x-0 after:bottom-1.5 sm:after:bottom-0 after:h-[2px] after:rounded-full after:bg-[var(--accent-primary)]"
-                        : "text-[var(--text-muted)] font-medium hover:text-[var(--text-emphasis)]"
+                        ? `text-white ${
+                            indicator === null
+                              ? "after:absolute after:inset-x-0 after:bottom-1.5 sm:after:bottom-0 after:h-[2px] after:rounded-full after:bg-[var(--accent-primary)]"
+                              : ""
+                          }`
+                        : "text-[var(--text-muted)] hover:text-[var(--text-emphasis)]"
                     }`}
                   >
-                    {tab.label}
+                    <span className="inline-grid">
+                      <span
+                        aria-hidden="true"
+                        className="col-start-1 row-start-1 font-semibold invisible select-none"
+                      >
+                        {tab.label}
+                      </span>
+                      <span
+                        className={`col-start-1 row-start-1 ${
+                          isActive ? "font-semibold" : "font-medium"
+                        }`}
+                      >
+                        {tab.label}
+                      </span>
+                    </span>
                   </button>
                 );
               })}
+
+              {indicator !== null && (
+                <span
+                  aria-hidden="true"
+                  className={`tab-indicator pointer-events-none absolute left-0 bottom-1.5 sm:bottom-0 h-[2px] rounded-full bg-[var(--accent-primary)] ${
+                    indicator.animated ? "tab-indicator-animated" : ""
+                  }`}
+                  style={{
+                    width: `${indicator.width}px`,
+                    transform: `translate3d(${indicator.left}px, 0, 0)`,
+                  }}
+                />
+              )}
             </div>
           </div>
 
-          <div
-            className={`sda-panel mt-3 sm:mt-4 ${
-              hideMobilePanel ? "hidden min-[901px]:block" : ""
-            }`}
-          >
-            <KnowledgePanel />
+          <div className="sda-panel">
+            <div
+              className={`mt-3 sm:mt-4 ${
+                hideMobilePanel ? "hidden min-[901px]:block" : ""
+              }`}
+            >
+              <KnowledgePanel />
+            </div>
           </div>
 
           <div className="sda-results mt-6 sm:mt-8 pb-[calc(5rem+env(safe-area-inset-bottom,0px))]">

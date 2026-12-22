@@ -1197,7 +1197,7 @@ button[aria-expanded="true"] .paa-chevron {
   .sda-meta {
     animation: sda-reveal 1ms cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-timeline: scroll(root block);
-    animation-range: 260px 410px;
+    animation-range: 290px 480px;
   }
 
   .sda-panel {
@@ -1239,7 +1239,7 @@ button[aria-expanded="true"] .paa-chevron {
   .sda-results {
     animation: sda-reveal 1ms cubic-bezier(0.22, 1, 0.36, 1) both;
     animation-timeline: scroll(root block);
-    animation-range: 360px 520px;
+    animation-range: 330px 520px;
   }
 }
 
@@ -1299,7 +1299,7 @@ button[aria-expanded="true"] .paa-chevron {
   }
 
   .sda-meta {
-    --p: clamp(0, calc((var(--scroll-p, 0) - 0.5) / 0.2885), 1);
+    --p: clamp(0, calc((var(--scroll-p, 0) - 0.5577) / 0.3654), 1);
     opacity: var(--p);
     transform: translate3d(0, calc((1 - var(--p)) * var(--reveal-y)), 0);
   }
@@ -1335,10 +1335,20 @@ button[aria-expanded="true"] .paa-chevron {
   }
 
   .sda-results {
-    --p: clamp(0, calc((var(--scroll-p, 0) - 0.6923) / 0.3077), 1);
+    --p: clamp(0, calc((var(--scroll-p, 0) - 0.6346) / 0.3654), 1);
     opacity: var(--p);
     transform: translate3d(0, calc((1 - var(--p)) * var(--reveal-y)), 0);
   }
+}
+
+.tab-indicator {
+  will-change: transform, width;
+}
+
+.tab-indicator-animated {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* --------------------------------------------------------------------------
@@ -1498,7 +1508,7 @@ button[aria-expanded="true"] .paa-chevron {
     }
 
     .sda-meta {
-      animation-range: 140px 221px;
+      animation-range: 156px 258px;
     }
 
     .sda-panel {
@@ -1508,7 +1518,7 @@ button[aria-expanded="true"] .paa-chevron {
     }
 
     .sda-results {
-      animation-range: 194px 280px;
+      animation-range: 178px 280px;
     }
 
     .scroll-bottom-mist {
@@ -1667,5 +1677,9 @@ button[aria-expanded="true"] .paa-chevron {
     opacity: 1;
     transform: none;
     filter: none;
+  }
+
+  .tab-indicator-animated {
+    transition: none;
   }
 }
